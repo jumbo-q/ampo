@@ -1,0 +1,59 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ampo"
+version = "1.0.0"
+description = "AMPO: Adaptive Mix Preference Optimization for Generative Recommendation"
+readme = "README.md"
+license = {text = "Apache-2.0"}
+requires-python = ">=3.9"
+authors = [
+    {name = "Junbo Qi"},
+    {name = "Yanyan Zou"},
+    {name = "Xuanhua Yang"},
+    {name = "Sulong Xu"},
+    {name = "Ying Sun"},
+    {name = "Shengjie Li"},
+]
+keywords = ["preference-optimization", "generative-recommendation", "LLM", "alignment"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: Apache Software License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    "torch>=2.0.0",
+    "transformers>=4.40.0",
+    "datasets>=2.18.0",
+    "accelerate>=0.28.0",
+    "trl>=0.8.0",
+    "peft>=0.10.0",
+    "pyyaml>=6.0",
+    "numpy>=1.24.0",
+    "pandas>=2.0.0",
+]
+
+[project.optional-dependencies]
+deepspeed = ["deepspeed>=0.14.0"]
+quantization = ["bitsandbytes>=0.43.0"]
+flash-attn = ["flash-attn>=2.5.0"]
+all = [
+    "deepspeed>=0.14.0",
+    "bitsandbytes>=0.43.0",
+    "tensorboard>=2.16.0",
+    "wandb>=0.16.0",
+    "sentencepiece>=0.2.0",
+    "scipy>=1.12.0",
+]
+
+[project.urls]
+Paper = "https://doi.org/10.1145/3805712.3809727"
+Repository = "https://github.com/jumbo-q/AMPO"
+Issues = "https://github.com/jumbo-q/AMPO/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
